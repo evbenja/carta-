@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Carta ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:darkviolet;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial;
+    overflow:hidden;
+}
+
+/* BOTÓN CORAZÓN */
+.boton{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    background:white;
+    border:none;
+    font-size:60px;
+    cursor:pointer;
+    box-shadow:0 0 25px rgba(219, 34, 34, 0.6);
+    animation: latido 1s infinite;
+}
+
+/* ANIMACIÓN LATIDO */
+@keyframes latido{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.15);}
+    100%{transform:scale(1);}
+}
+
+/* PANTALLA ROSADA */
+.pantalla{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:#ff9ed1;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+/* CARTA */
+.carta{
+    background:rgb(235, 33, 127);
+    padding:40px 60px;
+    border-radius:15px;
+    box-shadow:0 0 30px white;
+    font-size:35px;
+    color:#fdf9fb;
+    text-align:center;
+    animation: aparecer 1s ease;
+}
+
+/* ANIMACIÓN CARTA */
+@keyframes aparecer{
+    from{
+        transform:scale(0);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+/* CORAZONES FLOTANDO */
+.corazon{
+    position:absolute;
+    font-size:25px;
+    animation: subir 6s linear infinite;
+}
+
+@keyframes subir{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-10vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<button class="boton" onclick="abrir()">💗</button>
+
+<div class="pantalla" id="pantalla">
+    <div class="carta">
+        te quiero mucho su<br> de mi corazón, que te vaya bien en el gym ❤️
+    </div>
+</div>
+
+<script>
+function abrir(){
+    document.getElementById("pantalla").style.display="flex";
+    crearCorazones();
+}
+
+function crearCorazones(){
+    for(let i=0;i<50;i++){
+        let c=document.createElement("div");
+        c.classList.add("corazon");
+        c.innerHTML="💖";
+        c.style.left=Math.random()*100+"vw";
+        c.style.animationDuration=(Math.random()*3+3)+"s";
+        document.getElementById("pantalla").appendChild(c);
+    }
+}
+</script>
+
+</body>
+</html>
